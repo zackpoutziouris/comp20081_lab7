@@ -13,7 +13,9 @@ import java.io.IOException;  // Import the IOException class to handle errors
 
 public class Ex4 {
 
-    public static void main(String[] args) {
-        // TODO add your code here
+    public static void main(String[] args) throws IOException {
+       FileWriter myWriter = new FileWriter("Ex4.txt");
+       myWriter.write("I have written to Ex4.txt");
+       myWriter.close();
     }
 }

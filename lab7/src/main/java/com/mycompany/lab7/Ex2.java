@@ -14,18 +14,22 @@ import java.util.logging.Logger;
 
 public class Ex2 {
 
-    public static void main(String[] args) {
-        FileReader fileReader;
-        fileReader = new FileReader("Test.txt");
-        var bufferReader = new BufferedReader(fileReader);
-
-        String fileData = null;
-
-        while ((fileData = bufferReader.readLine()) != null) {
-            System.out.println(fileData);
+    public static void main(String[] args) throws IOException {
+        try {
+            FileReader fileReader;
+            fileReader = new FileReader("Test.txt");
+            var bufferReader = new BufferedReader(fileReader);
+            
+            String fileData = null;
+            
+            while ((fileData = bufferReader.readLine()) != null) {
+                System.out.println(fileData);
+            }
+            // closing the BufferedReader object
+            bufferReader.close();
+        } catch (FileNotFoundException ex) {
+            Logger.getLogger(Ex2.class.getName()).log(Level.SEVERE, null, ex);
         }
-        // closing the BufferedReader object  
-        bufferReader.close();
         
 
     }

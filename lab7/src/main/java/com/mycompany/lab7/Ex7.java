@@ -13,6 +13,9 @@ import java.io.File;  // Import the File class
 public class Ex7 {
 
     public static void main(String[] args) {
-        // TODO add your code here
+        File myObj = new File("Ex7.txt");
+        System.out.println("Ex7.txt created successfully");
+        myObj.delete();
+        System.out.println("Ex7.txt deleted successfully");
     }
 }

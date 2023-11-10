@@ -17,7 +17,10 @@ import java.io.IOException;
  */
 public class Ex3 {
 
-    public static void main(String[] args) {
-        //TODO add your code here
+    public static void main(String[] args) throws IOException {
+        File myObj = new File("Ex3.txt");
+        myObj.createNewFile();
+        
+        
     }
 }

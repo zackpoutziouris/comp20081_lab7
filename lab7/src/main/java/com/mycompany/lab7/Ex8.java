@@ -13,6 +13,10 @@ import java.io.File;
 public class Ex8 {
 
     public static void main(String[] args) {
-        // TODO add your code here
+        File myObj = new File("Ex8.txt");
+        myObj.mkdir();
+        System.out.println("Ex8.txt directory created successfully");
+        myObj.delete();
+        System.out.println("Ex8.txt directory deleted successfully");
     }
 }
