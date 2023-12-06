@@ -17,47 +17,94 @@ public class r3 {
     
     public static void main(String[] args) throws IOException {
         Scanner scanner = new Scanner(System.in);
-        OUTER:
+
         while (true) {
-            System.out.println("Enter what operation you want to perform from: Create, Update, Delete or Stop to terminate");
+            System.out.println("Enter the operation you want to perform: Create, Update, Delete, or Stop to terminate");
             String userInput = scanner.nextLine();
-            
+
             switch (userInput) {
                 case "Create" -> {
-                    Scanner scanner2 = new Scanner(System.in);
-                    System.out.println("Enter a file name (.txt is added automatically): ");
-                    String fileName = scanner2.nextLine();
-                    
-                    String directoryPath = "/home/ntu-user/App/";
-                    File directory = new File(directoryPath);
-                    File myObj = new File(directory, fileName + ".txt");
-                    
-                    if (!directory.exists()) {
-                        directory.mkdirs();
-                    }
-                    
-                    myObj.createNewFile();
-                    
-                    try (FileWriter myWriter = new FileWriter(myObj)) {
-                        Scanner scanner3 = new Scanner(System.in);
-                        System.out.println("Enter content to enter in the file you created or enter nothing to just have an empty file: ");
-                        String fileContent = scanner3.nextLine();
-                        myWriter.write(fileContent);
-                    }
+                    createFile();
                 }
-
                 case "Update" -> {
+                    updateFile();
                 }
                 case "Delete" -> {
+                    deleteFile();
                 }
                 case "Stop" -> {
-                    break OUTER;
+                    return;
                 }
-                default -> System.out.println("Unrecognised command entered, it has to be Create, Update, Delete or Stop. You entered: " + userInput);
+                default -> {
+                    System.out.println("Unrecognized command. Please enter Create, Update, Delete, or Stop.");
+                }
             }
-
         }
-      
+    }
+
+    private static void createFile() throws IOException { //method to create a file
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter a file name (.txt is added automatically): ");
+        String fileName = scanner.nextLine();
+
+        String directoryPath = "/home/ntu-user/App/";
+        File baseDirectory = new File(directoryPath);
+        File myObj = new File(baseDirectory, fileName + ".txt");
+
+        if (!baseDirectory.exists()) {
+            baseDirectory.mkdirs();
+        }
+
+        myObj.createNewFile();
+
+        try (FileWriter myWriter = new FileWriter(myObj)) {
+            Scanner scanner2 = new Scanner(System.in);
+            System.out.println("Enter content to enter in the file you created or enter nothing to just have an empty file: ");
+            String fileContent = scanner2.nextLine();
+            myWriter.write(fileContent);
+        }
+    }
+
+    private static void updateFile() throws IOException { //method to update a file
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter the file name to update: ");
+        String updateFileName = scanner.nextLine();
+
+        String directoryPath = "/home/ntu-user/App/";
+        File baseDirectory = new File(directoryPath);
+        File fileToUpdate = new File(baseDirectory, updateFileName + ".txt");
+
+        if (fileToUpdate.exists()) {
+            try (FileWriter myWriter = new FileWriter(fileToUpdate, true)) {
+                Scanner scanner2 = new Scanner(System.in);
+                System.out.println("Enter new content to append in the file: ");
+                String newContent = scanner2.nextLine();
+                myWriter.write(newContent);
+                System.out.println("File updated successfully.");
+            }
+        } else {
+            System.out.println("File not found. Unable to update.");
+        }
+    }
+
+    private static void deleteFile() { //method to delete a file
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter the file name to delete: ");
+        String deleteFileName = scanner.nextLine();
+
+        String directoryPath = "/home/ntu-user/App/";
+        File baseDirectory = new File(directoryPath);
+        File fileToDelete = new File(baseDirectory, deleteFileName + ".txt");
+
+        if (fileToDelete.exists()) {
+            if (fileToDelete.delete()) {
+                System.out.println("File deleted successfully.");
+            } else {
+                System.out.println("Unable to delete the file.");
+            }
+        } else {
+            System.out.println("File not found. Unable to delete.");
+        }
     }
     
 }
