@@ -25,7 +25,7 @@ public class r3 {
             switch (userInput) {
                 case "Create" -> {
                     Scanner scanner2 = new Scanner(System.in);
-                    System.out.println("Enter a file name: ");
+                    System.out.println("Enter a file name (.txt is added automatically): ");
                     String fileName = scanner2.nextLine();
                     
                     String directoryPath = "/home/ntu-user/App/";
@@ -40,7 +40,7 @@ public class r3 {
                     
                     try (FileWriter myWriter = new FileWriter(myObj)) {
                         Scanner scanner3 = new Scanner(System.in);
-                        System.out.println("Enter content to enter in the file you created: ");
+                        System.out.println("Enter content to enter in the file you created or enter nothing to just have an empty file: ");
                         String fileContent = scanner3.nextLine();
                         myWriter.write(fileContent);
                     }
