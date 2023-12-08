@@ -35,6 +35,7 @@ public class r3 {
                 case "Stop" -> {
                     return;
                 }
+                //add a new command to read files
                 default -> {
                     System.out.println("Unrecognized command. Please enter Create, Update, Delete, or Stop.");
                 }
