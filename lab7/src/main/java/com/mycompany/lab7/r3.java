@@ -7,6 +7,8 @@ package com.mycompany.lab7;
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedReader;
 import java.io.IOException;
 
 /**
@@ -19,23 +21,25 @@ public class r3 {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("Enter the operation you want to perform: Create, Update, Delete, or Stop to terminate");
+            System.out.println("Enter the operation you want to perform from: create, update, delete, read or exit to terminate");
             String userInput = scanner.nextLine();
 
             switch (userInput) {
-                case "Create" -> {
+                case "create" -> {
                     createFile();
                 }
-                case "Update" -> {
+                case "update" -> {
                     updateFile();
                 }
-                case "Delete" -> {
+                case "delete" -> {
                     deleteFile();
                 }
-                case "Stop" -> {
+                case "read" -> {
+                    readFile();
+                }
+                case "exit" -> {
                     return;
                 }
-                //add a new command to read files
                 default -> {
                     System.out.println("Unrecognized command. Please enter Create, Update, Delete, or Stop.");
                 }
@@ -43,13 +47,14 @@ public class r3 {
         }
     }
 
-    private static void createFile() throws IOException { //method to create a file
+    private static void createFile() throws IOException { // method to create a file
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter a file name (.txt is added automatically): ");
+        System.out.println("Enter a file name (.txt added automatically): ");
         String fileName = scanner.nextLine();
 
         String directoryPath = "/home/ntu-user/App/";
         File baseDirectory = new File(directoryPath);
+        
         File myObj = new File(baseDirectory, fileName + ".txt");
 
         if (!baseDirectory.exists()) {
@@ -66,13 +71,14 @@ public class r3 {
         }
     }
 
-    private static void updateFile() throws IOException { //method to update a file
+    private static void updateFile() throws IOException { // method to update a file
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the file name to update: ");
+        System.out.println("Enter the file name to update (.txt added automatically): ");
         String updateFileName = scanner.nextLine();
 
         String directoryPath = "/home/ntu-user/App/";
         File baseDirectory = new File(directoryPath);
+        
         File fileToUpdate = new File(baseDirectory, updateFileName + ".txt");
 
         if (fileToUpdate.exists()) {
@@ -88,13 +94,14 @@ public class r3 {
         }
     }
 
-    private static void deleteFile() { //method to delete a file
+    private static void deleteFile() { // method to delete a file
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Enter the file name to delete: ");
+        System.out.println("Enter the file name to delete (.txt added automatically): ");
         String deleteFileName = scanner.nextLine();
 
         String directoryPath = "/home/ntu-user/App/";
         File baseDirectory = new File(directoryPath);
+        
         File fileToDelete = new File(baseDirectory, deleteFileName + ".txt");
 
         if (fileToDelete.exists()) {
@@ -105,6 +112,30 @@ public class r3 {
             }
         } else {
             System.out.println("File not found. Unable to delete.");
+        }
+    }
+    
+    private static void readFile() { // method to read a file
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter the file name to read (.txt added automatically): ");
+        String readFileName = scanner.nextLine();
+
+        String directoryPath = "/home/ntu-user/App/";
+        File baseDirectory = new File(directoryPath);
+        
+        File fileToRead = new File(baseDirectory, readFileName + ".txt");
+
+        if (fileToRead.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(fileToRead))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+                }
+            } catch (IOException e) {
+                System.out.println("Error reading the file: " + e.getMessage());
+            }
+        } else {
+            System.out.println("File not found. Unable to read.");
         }
     }
     
